@@ -37,8 +37,12 @@
   document.querySelector('#startBtn').addEventListener('click',start);
   document.querySelector('#soundBtn').addEventListener('click',e=>{audioOn=!audioOn;e.currentTarget.textContent=audioOn?'♫':'♪';beep(520)});
   document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>({left:()=>move(-1),right:()=>move(1),rotate,down:()=>tick()}[b.dataset.action])()));
-  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='ArrowDown')tick();if(e.key===' '||e.key==='ArrowUp')rotate()});
-  let sx=0,sy=0;boardEl.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
-  boardEl.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>24)move(dx>0?1:-1);else if(dy>24)tick();else rotate()},{passive:true});
+  document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='ArrowDown')tick();if(e.key===' '||e.key==='ArrowUp')rotate()});
+  let gesture=null,lastMove=0;
+  boardEl.addEventListener('pointerdown',e=>{if(!running)return;e.preventDefault();gesture={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};boardEl.setPointerCapture(e.pointerId)},{passive:false});
+  boardEl.addEventListener('pointermove',e=>{if(!gesture||gesture.id!==e.pointerId)return;e.preventDefault();const dx=e.clientX-gesture.lastX,dy=e.clientY-gesture.lastY;if(Math.abs(dx)>=22&&Math.abs(dx)>Math.abs(dy)){move(dx>0?1:-1);gesture.lastX=e.clientX;gesture.moved=true;lastMove=Date.now()}else if(dy>=28){tick();gesture.lastY=e.clientY;gesture.moved=true}},{passive:false});
+  boardEl.addEventListener('pointerup',e=>{if(!gesture||gesture.id!==e.pointerId)return;e.preventDefault();const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(!gesture.moved&&Math.abs(dx)<12&&Math.abs(dy)<12)rotate();gesture=null},{passive:false});
+  boardEl.addEventListener('pointercancel',()=>{gesture=null});
+  document.querySelectorAll('button').forEach(b=>b.addEventListener('contextmenu',e=>e.preventDefault()));
   render();
 })();
