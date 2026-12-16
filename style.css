@@ -71,3 +71,46 @@ body { min-height:100dvh; overflow:hidden; }
   .hint { font-size:8px; }
   .board { width:min(100%, 300px, calc((100dvh - 255px) / 2)); max-height:calc(100dvh - 255px); }
 }
+
+
+/* Authentic Magic Jewelry / Pegasus-inspired cabinet layout */
+html,body{background:#000!important;color:#d8e9ff}
+body{background:#000!important}
+.app{width:min(100%,520px);background:#000;gap:6px;padding:8px 10px max(8px,env(safe-area-inset-bottom))}
+.topbar{display:none}
+.hud{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-left:39%;background:#000}
+.hud>div{background:#000;border:0;box-shadow:none;padding:1px 2px}
+.hud small{font-size:clamp(8px,2.1vw,11px);color:#4c9be9;font-weight:bold}
+.hud strong{font-size:clamp(12px,3.2vw,17px);margin-top:0;color:#e5e9f2}
+.hud .stage{display:none}
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch;gap:0;min-height:0;overflow:hidden;background:#000;border:0}
+.landmark{grid-column:2;grid-row:1;position:absolute;inset:0 0 0 0;height:auto;border:0;background:#000 url("statue.svg") no-repeat center bottom/100% auto;opacity:1}
+.skyline{display:none}
+.game-frame{grid-column:1;grid-row:1;position:relative;z-index:2;display:block;padding:5px;background:#000;border:4px solid #65d8be;box-shadow:inset 0 0 0 2px #1c6e64,0 0 0 2px #0b302d;align-self:center}
+.board-wrap{width:100%}
+.board{width:100%;max-height:none;aspect-ratio:6/12;gap:2px;padding:4px;background:#000;border:0;box-shadow:none}
+.cell{background:#000;border:0;border-top:1px solid #164d3f;border-bottom:1px solid #164d3f}
+.gem{inset:1px;font-size:clamp(12px,3.2vw,20px);filter:none;text-shadow:none}
+.gem::before{inset:0;clip-path:none;border:1px solid #10131d;box-shadow:inset 2px 2px #ffffff88,inset -2px -2px #0008}
+.gem span{font-size:0}
+.g0::before{background:radial-gradient(ellipse at 35% 25%,#ffb1d0 0 16%,#ed438c 19% 55%,#a51d60 80%)}
+.g1::before{background:linear-gradient(135deg,#d9f6ff 0 17%,#69caff 18% 55%,#2466bd 56% 100%)}
+.g2::before{background:linear-gradient(135deg,#fff69a 0 15%,#f2df35 16% 58%,#a99a19 100%)}
+.g3::before{background:radial-gradient(ellipse at 35% 25%,#f2caff 0 15%,#b86de5 22% 60%,#71359f 100%)}
+.g4::before{background:linear-gradient(135deg,#d8ff9b 0 18%,#75df43 19% 58%,#348c29 100%)}
+.side-panel{position:absolute;z-index:3;right:3px;top:3px;width:42%;height:auto;background:transparent;border:0;box-shadow:none;padding:0;display:flex;align-items:flex-end;gap:4px}
+.side-panel small{color:#d34d9d;font-size:clamp(8px,2.1vw,11px);font-weight:bold}
+.side-panel strong{color:#e6e9f2;font-size:clamp(10px,2.5vw,14px)}
+.next-gems{display:none}
+.controls{margin-top:3px;gap:7px}
+.controls button{min-height:clamp(38px,6svh,50px);background:#151515;border:2px solid #697b8b;box-shadow:0 3px #050505;color:#e7e7e7}
+.hint{color:#7a9b91}
+footer{color:#c6d6df}
+#startBtn{background:#171717;border-color:#78998f;color:#b8f5d8}
+@media(max-height:700px){
+ .app{gap:4px}
+ .hud{margin-left:39%}
+ .scene{flex:1}
+ .game-frame{padding:3px}
+ .controls button{min-height:34px}
+}
