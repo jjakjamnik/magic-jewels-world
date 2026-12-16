@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 360" shape-rendering="crispEdges">
+<rect width="220" height="360" fill="none"/>
+<g fill="#183c35"><path d="M0 26h26v6H0zM18 42h46v5H18zM126 18h38v5h-38zM158 38h62v6h-62zM0 88h38v5H0zM150 91h70v6h-70zM10 145h34v5H10zM175 143h45v5h-45zM0 204h28v6H0zM150 218h70v6h-70z"/></g>
+<g fill="#285d4d"><path d="M0 32h38v6H0zM44 50h48v6H44zM128 25h56v6h-56zM168 45h52v6h-52zM0 96h62v6H0zM148 99h72v6h-72zM12 151h46v6H12zM170 151h50v6h-50zM0 212h44v6H0zM146 226h74v6h-74z"/></g>
+<!-- pedestal -->
+<g fill="#276b5b" stroke="#102c2b" stroke-width="3"><path d="M66 281h94v20H66zM52 302h122v15H52zM42 317h142v16H42zM28 333h170v18H28z"/></g>
+<!-- robe -->
+<path fill="#438b70" stroke="#102c2b" stroke-width="4" d="M82 180h54l18 100H65z"/>
+<path fill="#6ba68a" d="M92 190h15l-15 76H78zM122 190h12l19 76h-12z"/>
+<!-- head and hair -->
+<path fill="#4d9779" stroke="#102c2b" stroke-width="4" d="M91 110h37l9 48-12 24H92l-13-25z"/>
+<path fill="#183c35" d="M87 116l-9-24 13-22 8 13 9-27 11 26 12-17 8 31-9 22z"/>
+<path fill="#8dbb8b" d="M100 121h19v5h-19zM103 139h12v4h-12z"/>
+<!-- crown -->
+<g fill="#e2b83d" stroke="#392c23" stroke-width="3"><path d="M108 68l-20-26 7 34-26-12 22 31h58l22-31-26 12 7-34-20 26-12-36z"/><path d="M101 68h34v12h-34z"/></g>
+<!-- torch and arm -->
+<path fill="#438b70" stroke="#102c2b" stroke-width="4" d="M128 176l26-57 13 5-23 68zM154 119l-6-20 12-18 12 8-7 29z"/>
+<path fill="#e6c45b" stroke="#392c23" stroke-width="3" d="M157 79l-6-18 8-16 7 17 10-10-4 24z"/>
+<!-- tablet -->
+<path fill="#36765f" stroke="#102c2b" stroke-width="4" d="M58 194h29v68H58z"/><path fill="#8bb995" d="M65 204h14v4H65zM65 215h14v4H65z"/>
+<!-- base details -->
+<g fill="#1c493e"><path d="M60 306h106v5H60zM48 323h130v5H48zM36 340h155v5H36z"/></g>
+</svg>
