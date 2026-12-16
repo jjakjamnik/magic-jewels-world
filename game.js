@@ -1,8 +1,8 @@
 (() => {
   const W=6,H=12, colors=5;
   const boardEl=document.querySelector('#board'),nextEl=document.querySelector('#next');
-  const scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),levelEl=document.querySelector('#level'),statusEl=document.querySelector('#status');
-  let grid=Array.from({length:H},()=>Array(W).fill(null)),active=null,next=makePiece(),score=0,best=Number(localStorage.getItem('mjw-best')||0),running=false,timer=null,level=1,audioOn=false,audioCtx=null;
+  const scoreEl=document.querySelector('#score'),jewelryEl=document.querySelector('#jewelry'),bestEl=document.querySelector('#best'),levelEl=document.querySelector('#level'),statusEl=document.querySelector('#status');
+  let grid=Array.from({length:H},()=>Array(W).fill(null)),active=null,next=makePiece(),score=0,jewelry=0,best=Number(localStorage.getItem('mjw-best')||0),running=false,timer=null,level=1,audioOn=false,audioCtx=null;
   bestEl.textContent=String(best).padStart(6,'0');
   function makePiece(){return Array.from({length:3},()=>Math.floor(Math.random()*colors))}
   function drawGem(c){return c===null?'':`<div class="gem g${c}"><span>◆</span></div>`}
@@ -14,7 +14,7 @@
       d.innerHTML=drawGem(v);boardEl.appendChild(d);
     }
     nextEl.innerHTML=next.map(v=>drawGem(v)).join('');
-    scoreEl.textContent=String(score).padStart(6,'0');levelEl.textContent=String(level).padStart(2,'0');
+    scoreEl.textContent=String(score).padStart(6,'0');if(jewelryEl)jewelryEl.textContent=String(jewelry).padStart(5,'0');levelEl.textContent=String(level).padStart(2,'0');
   }
   function spawn(){active={x:2,y:0,piece:next};next=makePiece();if(!valid(active.x,active.y,active.piece)){endGame();return}render()}
   function valid(x,y,p){return x>=0&&x<W&&y>=0&&y+2<H&&p.every((_,i)=>grid[y+i][x]===null)}
@@ -28,10 +28,10 @@
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=grid[y][x];if(c===null)continue;
       for(const [dx,dy] of dirs){let line=[[x,y]],nx=x+dx,ny=y+dy;while(nx>=0&&nx<W&&ny>=0&&ny<H&&grid[ny][nx]===c){line.push([nx,ny]);nx+=dx;ny+=dy}if(line.length>=3)line.forEach(([a,b])=>marked.add(b*W+a))}
     }
-    if(marked.size){marked.forEach(n=>grid[Math.floor(n/W)][n%W]=null);score+=marked.size*10;level=1+Math.floor(score/500);collapse();beep(620);render();setTimeout(()=>{if(running){clearMatches();render()}},130)}
+    if(marked.size){jewelry+=marked.size;marked.forEach(n=>grid[Math.floor(n/W)][n%W]=null);score+=marked.size*10;level=1+Math.floor(score/500);collapse();beep(620);render();setTimeout(()=>{if(running){clearMatches();render()}},130)}
   }
   function collapse(){for(let x=0;x<W;x++){let vals=[];for(let y=H-1;y>=0;y--)if(grid[y][x]!==null)vals.push(grid[y][x]);for(let y=H-1;y>=0;y--)grid[y][x]=vals[H-1-y]??null}}
-  function start(){clearInterval(timer);grid=Array.from({length:H},()=>Array(W).fill(null));score=0;level=1;running=true;statusEl.textContent='POWODZENIA!';spawn();timer=setInterval(tick,760);document.querySelector('#startBtn').textContent='RESTART'}
+  function start(){clearInterval(timer);grid=Array.from({length:H},()=>Array(W).fill(null));score=0;jewelry=0;level=1;running=true;statusEl.textContent='POWODZENIA!';spawn();timer=setInterval(tick,760);document.querySelector('#startBtn').textContent='RESTART'}
   function endGame(){running=false;clearInterval(timer);statusEl.textContent='KONIEC GRY';if(score>best){best=score;localStorage.setItem('mjw-best',best);bestEl.textContent=String(best).padStart(6,'0')}beep(130)}
   function beep(freq){if(!audioOn)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='square';g.gain.value=.025;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.07)}catch(e){}}
   document.querySelector('#startBtn').addEventListener('click',start);
