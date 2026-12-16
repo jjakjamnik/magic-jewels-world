@@ -1,0 +1,19 @@
+{
+  "name": "Magic Jewels World",
+  "short_name": "Magic Jewels",
+  "description": "Retro klejnoty i klasyczna rozgrywka logiczna.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080b22",
+  "theme_color": "#11142b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
