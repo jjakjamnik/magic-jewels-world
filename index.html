@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11142b">
   <meta name="description" content="Retro klejnoty, pikselowy świat i klasyczna rozgrywka logiczna.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Magic Jewels">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>Magic Jewels World</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,38 +20,29 @@
       <div class="brand"><span class="brand-gem">◆</span><div><h1>MAGIC JEWELS</h1><p>WORLD TOUR</p></div></div>
       <button id="soundBtn" class="sound-btn" aria-label="Włącz lub wyłącz dźwięk">♫</button>
     </header>
-
     <section class="hud" aria-label="Wyniki">
       <div><small>WYNIK</small><strong id="score">000000</strong></div>
       <div class="stage"><small>LOKACJA</small><strong id="location">FRANCJA</strong></div>
       <div><small>POZIOM</small><strong id="level">01</strong></div>
     </section>
-
     <section class="scene">
-      <div class="landmark" aria-hidden="true">
-        <div class="skyline"><span class="moon"></span><span class="tower">♜</span><span class="building b1"></span><span class="building b2"></span></div>
-      </div>
+      <div class="landmark" aria-hidden="true"><div class="skyline"><span class="moon"></span><span class="tower">♜</span><span class="building b1"></span><span class="building b2"></span></div></div>
       <div class="game-frame">
-        <div class="board-wrap">
-          <div id="board" class="board" role="grid" aria-label="Plansza z klejnotami"></div>
-        </div>
-        <aside class="side-panel">
-          <small>NASTĘPNE</small>
-          <div id="next" class="next-gems"></div>
-          <small>REKORD</small><strong id="best">000000</strong>
-        </aside>
+        <div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Plansza z klejnotami"></div></div>
+        <aside class="side-panel"><small>NASTĘPNE</small><div id="next" class="next-gems"></div><small>REKORD</small><strong id="best">000000</strong></aside>
       </div>
     </section>
-
     <section class="controls" aria-label="Sterowanie">
-      <button data-action="left" aria-label="W lewo">◀</button>
-      <button data-action="rotate" class="rotate" aria-label="Obróć klejnoty">↻</button>
-      <button data-action="right" aria-label="W prawo">▶</button>
-      <button data-action="down" aria-label="Przyspiesz opadanie">▼</button>
+      <button data-action="left" aria-label="W lewo">◀</button><button data-action="rotate" class="rotate" aria-label="Obróć klejnoty">↻</button><button data-action="right" aria-label="W prawo">▶</button><button data-action="down" aria-label="Przyspiesz opadanie">▼</button>
     </section>
     <p class="hint">DOTKNIJ PRZYCISKÓW LUB PRZESUWAJ PALEC PO PLANSZY</p>
     <footer><span id="status">GOTOWY?</span><button id="startBtn">START</button></footer>
   </main>
   <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("PWA:", error)));
+    }
+  </script>
 </body>
 </html>
