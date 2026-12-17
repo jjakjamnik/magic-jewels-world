@@ -46,18 +46,31 @@
     if(!valid(active.x,active.y,active.piece)){endGame();return}
     render();
   }
-  function move(dx){if(!running||!active)return;if(valid(active.x+dx,active.y,active.piece)){active.x+=dx;render();beep(260)}}
+  function move(dx){
+    if(!running)return;
+    if(bonus){
+      const nx=bonus.x+dx;
+      if(nx<0||nx>=W)return;
+      bonus.x=nx;
+      const hit=grid[bonus.y][nx];
+      if(hit!==null)detonateBonus(hit);else{render();beep(260)}
+      return;
+    }
+    if(!active)return;
+    if(valid(active.x+dx,active.y,active.piece)){active.x+=dx;render();beep(260)}
+  }
   function rotate(){
-    if(!running||!active)return;
+    if(!running||bonus||!active)return;
     const p=[active.piece[2],active.piece[0],active.piece[1]];
     if(valid(active.x,active.y,p)){active.piece=p;render();beep(420)}
   }
   function tick(){
     if(!running)return;
     if(bonus){
-      if(bonus.y<bonus.targetY){bonus.y++;render();beep(330)}
-      else detonateBonus();
-      return;
+      const nextY=bonus.y+1;
+      if(nextY>=H){bonus=null;render();resolveBoard(1);return}
+      if(grid[nextY][bonus.x]!==null){detonateBonus(grid[nextY][bonus.x]);return}
+      bonus.y=nextY;render();beep(330);return;
     }
     if(!active)return;
     if(valid(active.x,active.y+1,active.piece)){active.y++;render()}else lockPiece();
@@ -104,22 +117,18 @@
   }
   function beginBonusDrop(){
     if(!running||pendingBonuses<=0)return;
-    const candidates=[];
-    for(let x=0;x<W;x++){
-      let top=-1;
-      for(let y=0;y<H;y++)if(grid[y][x]!==null){top=y;break}
-      if(top>=0)candidates.push({x,targetY:Math.max(0,top-1),hitY:top});
-    }
-    if(!candidates.length){pendingBonuses=0;spawn();return}
-    const chosen=candidates[Math.floor(Math.random()*candidates.length)];
-    pendingBonuses--;bonus={x:chosen.x,y:0,targetY:chosen.targetY,hitY:chosen.hitY};
-    statusEl.textContent="BIAŁY KLEJNOT — WYBIERZ KOLOR!";
+    const openColumns=[];
+    for(let x=0;x<W;x++)if(grid[0][x]===null)openColumns.push(x);
+    if(!openColumns.length){pendingBonuses=0;endGame();return}
+    const center=Math.floor(W/2);
+    const startX=openColumns.reduce((best,x)=>Math.abs(x-center)<Math.abs(best-center)?x:best,openColumns[0]);
+    pendingBonuses--;bonus={x:startX,y:0};
+    statusEl.textContent="BIAŁY DIAMENT — STERUJ I WYBIERZ KOLOR!";
     render();beep(990);
   }
-  function detonateBonus(){
+  function detonateBonus(color){
     if(!bonus)return;
-    let color=grid[bonus.hitY][bonus.x];
-    if(color===null){for(let y=0;y<H&&color===null;y++)if(grid[y][bonus.x]!==null)color=grid[y][bonus.x]}
+    if(color===undefined)color=grid[bonus.y+1]?.[bonus.x]??null;
     if(color===null){bonus=null;render();resolveBoard(1);return}
     const cells=boardEl.querySelectorAll(".cell"),marked=[];
     for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(grid[y][x]===color)marked.push(y*W+x);
