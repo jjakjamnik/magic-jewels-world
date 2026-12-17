@@ -4,7 +4,7 @@
   const $=s=>document.querySelector(s);
   const boardEl=$("#board"),nextEl=$("#next"),scoreEl=$("#score"),jewelryEl=$("#jewelry"),bestEl=$("#best"),levelEl=$("#level"),statusEl=$("#status"),startBtn=$("#startBtn");
   const scene=$(".scene");
-  let grid=emptyGrid(),active=null,next=makePiece(),score=0,jewelry=0,best=Number(localStorage.getItem("mjw-best")||0),running=false,timer=null,resolveTimer=null,level=1,audioOn=false,audioCtx=null,gesture=null;
+  let grid=emptyGrid(),active=null,bonus=null,pendingBonuses=0,next=makePiece(),score=0,jewelry=0,best=Number(localStorage.getItem("mjw-best")||0),running=false,timer=null,resolveTimer=null,level=1,audioOn=false,audioCtx=null,gesture=null;
   const palettes=[
     ["#071321","#14283c","#0b1c2d","#28435a","#6db8b1"],
     ["#17102c","#332052","#21163d","#60417c","#bd8be8"],
@@ -31,7 +31,8 @@
       const cell=document.createElement("div");cell.className="cell";cell.setAttribute("role","gridcell");
       let value=grid[y][x];
       if(active&&active.x===x&&y>=active.y&&y<active.y+3)value=active.piece[y-active.y];
-      cell.innerHTML=gem(value);boardEl.appendChild(cell);
+      cell.innerHTML=gem(value);
+      if(bonus&&bonus.x===x&&bonus.y===y){cell.innerHTML='<div class="white-gem" aria-label="Klejnot bonusowy"></div>';cell.classList.add("bonus-cell");}boardEl.appendChild(cell);
     }
     if(nextEl)nextEl.innerHTML=next.map(gem).join("");
     scoreEl.textContent=String(score).padStart(6,"0");
@@ -51,7 +52,16 @@
     const p=[active.piece[2],active.piece[0],active.piece[1]];
     if(valid(active.x,active.y,p)){active.piece=p;render();beep(420)}
   }
-  function tick(){if(!running||!active)return;if(valid(active.x,active.y+1,active.piece)){active.y++;render()}else lockPiece()}
+  function tick(){
+    if(!running)return;
+    if(bonus){
+      if(bonus.y<bonus.targetY){bonus.y++;render();beep(330)}
+      else detonateBonus();
+      return;
+    }
+    if(!active)return;
+    if(valid(active.x,active.y+1,active.piece)){active.y++;render()}else lockPiece();
+  }
   function lockPiece(){
     if(!active)return;
     active.piece.forEach((v,i)=>{const y=active.y+i;if(y>=0&&y<H)grid[y][active.x]=v});
@@ -76,13 +86,13 @@
   function resolveBoard(chain){
     if(!running)return;
     const matched=findMatches();
-    if(!matched.size){comboBanner.classList.remove("show");spawn();return}
+    if(!matched.size){comboBanner.classList.remove("show");if(pendingBonuses>0){beginBonusDrop();return}spawn();return}
     const count=matched.size,points=count*10*chain+(chain>1?50*(chain-1):0);
     const cells=boardEl.querySelectorAll(".cell");
     matched.forEach(n=>{if(cells[n])cells[n].classList.add("clearing")});
     jewelry+=count;score+=points;
     const newLevel=1+Math.floor(jewelry/LEVEL_STEP);
-    if(newLevel!==level){level=newLevel;statusEl.textContent="NOWY POZIOM! PALETA "+(((level-1)%8)+1);beep(880)}
+    if(newLevel>level){pendingBonuses+=newLevel-level;level=newLevel;statusEl.textContent="NOWY POZIOM! BIAŁY KLEJNOT!";beep(880)}
     showCombo(chain,points,count);scoreEl.textContent=String(score).padStart(6,"0");jewelryEl.textContent=String(jewelry).padStart(5,"0");levelEl.textContent=String(level).padStart(2,"0");applyPalette();
     beep(chain>1?780:620);
     clearTimeout(resolveTimer);
@@ -92,6 +102,44 @@
       resolveTimer=setTimeout(()=>resolveBoard(chain+1),160);
     },220);
   }
+  function beginBonusDrop(){
+    if(!running||pendingBonuses<=0)return;
+    const candidates=[];
+    for(let x=0;x<W;x++){
+      let top=-1;
+      for(let y=0;y<H;y++)if(grid[y][x]!==null){top=y;break}
+      if(top>=0)candidates.push({x,targetY:Math.max(0,top-1)});
+    }
+    if(!candidates.length){pendingBonuses=0;spawn();return}
+    const chosen=candidates[Math.floor(Math.random()*candidates.length)];
+    pendingBonuses--;bonus={x:chosen.x,y:0,targetY:chosen.targetY};
+    statusEl.textContent="BIAŁY KLEJNOT — WYBIERZ KOLOR!";
+    render();beep(990);
+  }
+  function detonateBonus(){
+    if(!bonus)return;
+    const hitY=Math.min(H-1,bonus.targetY+1);
+    let color=grid[hitY][bonus.x];
+    if(color===null){for(let y=0;y<H&&color===null;y++)if(grid[y][bonus.x]!==null)color=grid[y][bonus.x]}
+    if(color===null){bonus=null;render();resolveBoard(1);return}
+    const cells=boardEl.querySelectorAll(".cell"),marked=[];
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(grid[y][x]===color)marked.push(y*W+x);
+    bonus=null;
+    const points=marked.length*20;
+    marked.forEach(n=>{if(cells[n])cells[n].classList.add("clearing","rainbow-clear")});
+    jewelry+=marked.length;score+=points;
+    const newLevel=1+Math.floor(jewelry/LEVEL_STEP);
+    if(newLevel>level){pendingBonuses+=newLevel-level;level=newLevel}
+    comboBanner.textContent="BIAŁY KLEJNOT!  +"+points+"  •  KOLOR "+["RÓŻOWY","NIEBIESKI","ŻÓŁTY","FIOLETOWY","ZIELONY"][color];
+    comboBanner.classList.remove("show");void comboBanner.offsetWidth;comboBanner.classList.add("show");
+    statusEl.textContent="KOLOR WYMAZANY!";
+    scoreEl.textContent=String(score).padStart(6,"0");jewelryEl.textContent=String(jewelry).padStart(5,"0");levelEl.textContent=String(level).padStart(2,"0");applyPalette();beep(1040);
+    clearTimeout(resolveTimer);
+    resolveTimer=setTimeout(()=>{
+      marked.forEach(n=>{grid[Math.floor(n/W)][n%W]=null});
+      collapse();render();resolveTimer=setTimeout(()=>resolveBoard(1),180);
+    },420);
+  }
   function collapse(){
     for(let x=0;x<W;x++){
       const stack=[];for(let y=H-1;y>=0;y--)if(grid[y][x]!==null)stack.push(grid[y][x]);
@@ -99,7 +147,7 @@
     }
   }
   function start(){
-    clearInterval(timer);clearTimeout(resolveTimer);grid=emptyGrid();active=null;score=0;jewelry=0;level=1;running=true;
+    clearInterval(timer);clearTimeout(resolveTimer);grid=emptyGrid();active=null;bonus=null;pendingBonuses=0;score=0;jewelry=0;level=1;running=true;
     comboBanner.classList.remove("show");statusEl.textContent="POWODZENIA!";startBtn.textContent="RESTART";spawn();
     if(running)timer=setInterval(tick,1050);
   }
