@@ -1,37 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" shape-rendering="crispEdges">
-<g fill="#142b39">
- <path d="M8 22h16v4H8zM28 34h12v4H28zM128 18h20v4h-20zM116 46h28v4h-28zM4 86h18v4H4zM132 100h20v4h-20zM14 144h14v4H14zM126 160h24v4h-24z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 500" shape-rendering="crispEdges">
+<rect width="320" height="500" fill="none"/>
+<!-- distant night skyline -->
+<g fill="#102c3b" opacity=".95">
+ <path d="M0 278h28v-52h18v52h17v-83h22v83h18v-42h23v42h15v-96h22v96h20v-58h24v58h16v-115h24v115h16v-68h27v68h18v222H0z"/>
 </g>
-<g fill="#244b4b">
- <path d="M0 26h28v5H0zM20 40h20v4H20zM124 24h30v5h-30zM112 52h42v5h-42zM0 92h28v5H0zM130 108h26v5h-26zM8 150h24v5H8zM120 168h36v5h-36z"/>
+<g fill="#d8b76a" opacity=".75">
+ <path d="M10 250h5v9h-5zM35 236h5v8h-5zM70 213h5v8h-5zM91 225h5v8h-5zM119 247h5v8h-5zM151 198h5v8h-5zM180 235h5v8h-5zM213 215h5v8h-5zM244 177h5v8h-5zM275 225h5v8h-5zM298 242h5v8h-5zM54 270h5v8h-5zM135 274h5v8h-5zM230 263h5v8h-5zM286 277h5v8h-5z"/>
 </g>
-<!-- plinth -->
-<g fill="#276b62" stroke="#102c35" stroke-width="3">
- <path d="M50 190h62v12H50zM42 202h78v10H42zM34 212h94v10H34zM24 222h114v12H24z"/>
-</g>
-<path fill="#174c49" d="M45 194h72v4H45zM37 205h88v4H37zM29 216h104v4H29z"/>
+<!-- water -->
+<path fill="#0b2938" d="M0 394h320v106H0z"/>
+<g fill="#2b7980"><path d="M0 410h74v3H0zM105 425h93v3h-93zM226 407h94v3h-94zM24 451h84v3H24zM151 469h118v3H151zM0 489h48v3H0z"/></g>
+<g fill="#e0b967"><path d="M20 419h18v2H20zM129 440h26v2h-26zM260 432h36v2h-36zM68 477h21v2H68z"/></g>
+<!-- island and pedestal -->
+<path fill="#174b4d" d="M70 393h180v20H70zM48 413h224v22H48zM25 435h270v25H25z"/>
+<path fill="#276f68" d="M91 362h138v22H91zM79 384h162v17H79zM58 401h204v14H58z"/>
+<path fill="#a0c99a" d="M96 366h128v5H96zM84 388h152v4H84zM64 405h192v4H64z"/>
 <!-- robe -->
-<path fill="#4d9b83" stroke="#102f39" stroke-width="3" d="M62 112h34l13 73H47z"/>
-<path fill="#75b69a" d="M66 119h10v49H61zM88 119h7l13 54h-8z"/>
-<path fill="#286d65" d="M54 174h53v9H54z"/>
+<path fill="#3c927e" stroke="#092c38" stroke-width="6" d="M125 179h70l27 184H98z"/>
+<path fill="#67b99a" d="M137 194h19v137h-30zM177 193h13l24 139h-16z"/>
+<path fill="#236d68" d="M109 338h104v20H109z"/>
 <!-- face -->
-<path fill="#d5a77c" stroke="#102f39" stroke-width="3" d="M66 78h28v29H66z"/>
-<path fill="#f0c49a" d="M71 83h17v18H71z"/>
+<path fill="#d9aa7d" stroke="#092c38" stroke-width="5" d="M137 120h48v55h-48z"/>
+<path fill="#f1c394" d="M145 128h30v38h-30z"/>
 <!-- hair -->
-<path fill="#244e49" d="M61 79V63h8V53h7V44h8v9h8v10h7v16h-9V68H70v11z"/>
+<path fill="#255a52" d="M128 130v-33h10V81h12V68h25v13h14v19h10v32h-12v-28h-49v26z"/>
 <!-- crown -->
-<g fill="#f3c94d" stroke="#332d35" stroke-width="3">
- <path d="M57 62 47 38l17 12 7-25 11 22 12-24 4 27 17-11-9 25z"/>
- <path d="M66 57h35v10H66z"/>
+<g fill="#f4cb55" stroke="#3b3540" stroke-width="5">
+ <path d="M119 99 104 48l29 23 10-49 20 44 20-48 8 51 31-23-18 53z"/>
+ <path d="M132 91h72v16h-72z"/>
 </g>
-<path fill="#fff0a0" d="M77 34h5v10h-5zM99 35h4v9h-4z"/>
-<!-- raised arm and torch -->
-<path fill="#4d9b83" stroke="#102f39" stroke-width="3" d="m91 119 23-39 9 5-18 46z"/>
-<path fill="#4d9b83" stroke="#102f39" stroke-width="3" d="m112 85 1-17 8-8 9 7-4 18z"/>
-<path fill="#f5c94b" stroke="#332d35" stroke-width="3" d="m116 59 2-17 6 12 7-17 2 21 9-7-7 17z"/>
+<path fill="#fff1a4" d="M151 38h7v24h-7zM190 36h6v25h-6z"/>
+<!-- arm and torch -->
+<path fill="#3d947f" stroke="#092c38" stroke-width="6" d="m187 198 47-79 18 11-38 94z"/>
+<path fill="#3d947f" stroke="#092c38" stroke-width="5" d="m231 125 2-31 16-17 17 14-7 36z"/>
+<path fill="#f4cb55" stroke="#3b3540" stroke-width="5" d="m235 82 4-34 11 23 14-34 2 39 17-12-13 34z"/>
+<path fill="#fff0a0" d="M250 45h6v22h-6z"/>
 <!-- tablet -->
-<path fill="#34796d" stroke="#102f39" stroke-width="3" d="M39 126h22v48H39z"/>
-<path fill="#9bc6a0" d="M44 133h12v4H44zM44 142h12v4H44z"/>
-<!-- robe highlights -->
-<path fill="#b3d5a0" d="M66 123h12v4H66zM58 166h9v4h-9z"/>
+<path fill="#2e786e" stroke="#092c38" stroke-width="5" d="M77 211h43v112H77z"/>
+<path fill="#b5d8a5" d="M87 228h23v7H87zM87 244h23v7H87zM87 260h23v7H87z"/>
+<!-- robe glints -->
+<path fill="#b5d9a7" d="M133 204h22v7h-22zM109 326h22v7h-22zM190 322h18v7h-18z"/>
+<!-- stars -->
+<g fill="#ffe5a0"><path d="M40 65h6v18h-6zM34 71h18v6H34zM285 52h5v15h-5zM280 57h15v5h-15zM70 130h4v12h-4zM66 134h12v4H66z"/></g>
 </svg>
