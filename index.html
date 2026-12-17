@@ -12,7 +12,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <title>Magic Jewels World</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="app">
@@ -38,7 +38,7 @@
     <p class="hint">DOTKNIJ PRZYCISKÓW LUB PRZESUWAJ PALEC PO PLANSZY</p>
     <footer><span id="status">GOTOWY?</span><button id="startBtn">START</button></footer>
   </main>
-  <script src="game.js"></script>
+  <script src="game.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("PWA:", error)));
