@@ -1,4 +1,4 @@
-const CACHE_NAME = "magic-jewels-world-v4";
+const CACHE_NAME = "magic-jewels-world-v5";
 const APP_FILES = ["./", "./index.html", "./style.css", "./game.js", "./manifest.webmanifest", "./icon.svg", "./statue.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
