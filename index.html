@@ -1,48 +1,23 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07131f">
-  <meta name="description" content="Magic Jewels World — klasyczna logiczna gra w klimacie automatów arcade.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Magic Jewels">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <title>Magic Jewels World</title>
-  <link rel="stylesheet" href="style.css?v=5">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131f"><meta name="description" content="Magic Jewels World — retro pixel arcade game.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Magic Jewels">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<title>Magic Jewels World</title><link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><span class="brand-gem">◆</span><div><h1>MAGIC JEWELS</h1><p>WORLD TOUR</p></div></div>
-      <button id="soundBtn" class="sound-btn" aria-label="Włącz lub wyłącz dźwięk" aria-pressed="false">♫</button>
-    </header>
-    <section class="hud" aria-label="Wyniki">
-      <div><small>WYNIK</small><strong id="score">000000</strong></div>
-      <div><small>JEWELRY</small><strong id="jewelry">00000</strong></div>
-      <div><small>POZIOM</small><strong id="level">01</strong></div>
-    </section>
-    <section class="scene">
-      <div class="landmark" aria-hidden="true"><div class="skyline"></div></div>
-      <div class="game-frame">
-        <div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Plansza z klejnotami"></div></div>
-        <aside class="side-panel"><small>NASTĘPNE</small><div id="next" class="next-gems"></div><small>REKORD</small><strong id="best">000000</strong></aside>
-      </div>
-    </section>
-    <section class="controls" aria-label="Sterowanie">
-      <button data-action="left" aria-label="W lewo">◀</button><button data-action="rotate" class="rotate" aria-label="Obróć klejnoty">↻</button><button data-action="right" aria-label="W prawo">▶</button><button data-action="down" aria-label="Przyspiesz opadanie">▼</button>
-    </section>
-    <p class="hint">PRZESUŃ PALEC, ABY PORUSZAĆ • DOTKNIJ, ABY OBRÓCIĆ</p>
-    <footer><span id="status">GOTOWY?</span><button id="startBtn">START</button></footer>
-  </main>
-  <script src="game.js?v=5"></script>
-  <script>
-    if ("serviceWorker" in navigator && location.protocol !== "file:") {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("PWA:", error)));
-    }
-  </script>
-</body>
-</html>
+<body><main class="app">
+<header class="topbar"><div class="brand"><span class="brand-gem">◆</span><div><h1>MAGIC JEWELS</h1><p>NEW YORK • ARCADE</p></div></div><button id="soundBtn" class="sound-btn" aria-label="Włącz lub wyłącz dźwięk" aria-pressed="false">♫</button></header>
+<section class="hud" aria-label="Wyniki"><div><small>WYNIK</small><strong id="score">000000</strong></div><div><small>JEWELRY</small><strong id="jewelry">00000</strong></div><div><small>POZIOM</small><strong id="level">01</strong></div></section>
+<section class="scene">
+<div class="landmark" aria-hidden="true"></div>
+<div class="game-frame"><div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Plansza z klejnotami"></div></div></div>
+<aside class="side-panel"><div class="panel-label">W KOLEJCE</div><div id="next" class="next-gems"></div><div class="panel-divider"></div><div class="panel-label">REKORD</div><strong id="best">000000</strong><div class="little-star">✦ ✧ ✦</div></aside>
+</section>
+<section class="controls" aria-label="Sterowanie"><button data-action="left" aria-label="W lewo">◀</button><button data-action="rotate" class="rotate" aria-label="Obróć klejnoty">↻</button><button data-action="right" aria-label="W prawo">▶</button><button data-action="down" aria-label="Przyspiesz opadanie">▼</button></section>
+<p class="hint">PRZESUŃ PALEC • DOTKNIJ PLANSZY, ABY OBRÓCIĆ</p>
+<footer><span id="status">GOTOWY?</span><button id="startBtn">START</button></footer>
+</main>
+<script src="game.js?v=5"></script><script>if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("PWA:",e)))}</script>
+</body></html>
