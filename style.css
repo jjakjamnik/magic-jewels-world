@@ -57,3 +57,9 @@ footer{position:relative;z-index:3;flex:0 0 auto;min-height:43px;display:flex;al
 .combo-banner.show{animation:combo-pop .85s steps(5,end) forwards}
 @keyframes combo-pop{0%{opacity:0;transform:translate(-50%,-8px) scale(.8)}18%{opacity:1;transform:translate(-50%,0) scale(1)}72%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-7px) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.cell.clearing,.cell.clearing .gem,.cell.clearing:after,.combo-banner.show{animation-duration:.01ms}}
+
+/* Special flashing white jewel awarded on every level-up */
+.white-gem{position:absolute;inset:1px;z-index:4;background:linear-gradient(135deg,#fff 0 24%,#bdf9ff 25% 48%,#fff 49% 70%,#8cd9ff 71%);clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #8beaff);animation:white-jewel-flash .28s steps(2,end) infinite}
+.white-gem:after{content:"";position:absolute;inset:20%;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.bonus-cell{z-index:3;overflow:visible}
+@keyframes white-jewel-flash{0%{opacity:1;filter:brightness(1.3) drop-shadow(0 0 3px #fff)}50%{opacity:.42;filter:brightness(2.4) drop-shadow(0 0 9px #aaf7ff)}100%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 5px #fff)}
