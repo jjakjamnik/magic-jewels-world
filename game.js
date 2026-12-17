@@ -108,18 +108,17 @@
     for(let x=0;x<W;x++){
       let top=-1;
       for(let y=0;y<H;y++)if(grid[y][x]!==null){top=y;break}
-      if(top>=0)candidates.push({x,targetY:Math.max(0,top-1)});
+      if(top>=0)candidates.push({x,targetY:Math.max(0,top-1),hitY:top});
     }
     if(!candidates.length){pendingBonuses=0;spawn();return}
     const chosen=candidates[Math.floor(Math.random()*candidates.length)];
-    pendingBonuses--;bonus={x:chosen.x,y:0,targetY:chosen.targetY};
+    pendingBonuses--;bonus={x:chosen.x,y:0,targetY:chosen.targetY,hitY:chosen.hitY};
     statusEl.textContent="BIAŁY KLEJNOT — WYBIERZ KOLOR!";
     render();beep(990);
   }
   function detonateBonus(){
     if(!bonus)return;
-    const hitY=Math.min(H-1,bonus.targetY+1);
-    let color=grid[hitY][bonus.x];
+    let color=grid[bonus.hitY][bonus.x];
     if(color===null){for(let y=0;y<H&&color===null;y++)if(grid[y][bonus.x]!==null)color=grid[y][bonus.x]}
     if(color===null){bonus=null;render();resolveBoard(1);return}
     const cells=boardEl.querySelectorAll(".cell"),marked=[];
