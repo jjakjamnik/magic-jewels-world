@@ -1,23 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 360" shape-rendering="crispEdges">
-<rect width="220" height="360" fill="none"/>
-<g fill="#183c35"><path d="M0 26h26v6H0zM18 42h46v5H18zM126 18h38v5h-38zM158 38h62v6h-62zM0 88h38v5H0zM150 91h70v6h-70zM10 145h34v5H10zM175 143h45v5h-45zM0 204h28v6H0zM150 218h70v6h-70z"/></g>
-<g fill="#285d4d"><path d="M0 32h38v6H0zM44 50h48v6H44zM128 25h56v6h-56zM168 45h52v6h-52zM0 96h62v6H0zM148 99h72v6h-72zM12 151h46v6H12zM170 151h50v6h-50zM0 212h44v6H0zM146 226h74v6h-74z"/></g>
-<!-- pedestal -->
-<g fill="#276b5b" stroke="#102c2b" stroke-width="3"><path d="M66 281h94v20H66zM52 302h122v15H52zM42 317h142v16H42zM28 333h170v18H28z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" shape-rendering="crispEdges">
+<g fill="#142b39">
+ <path d="M8 22h16v4H8zM28 34h12v4H28zM128 18h20v4h-20zM116 46h28v4h-28zM4 86h18v4H4zM132 100h20v4h-20zM14 144h14v4H14zM126 160h24v4h-24z"/>
+</g>
+<g fill="#244b4b">
+ <path d="M0 26h28v5H0zM20 40h20v4H20zM124 24h30v5h-30zM112 52h42v5h-42zM0 92h28v5H0zM130 108h26v5h-26zM8 150h24v5H8zM120 168h36v5h-36z"/>
+</g>
+<!-- plinth -->
+<g fill="#276b62" stroke="#102c35" stroke-width="3">
+ <path d="M50 190h62v12H50zM42 202h78v10H42zM34 212h94v10H34zM24 222h114v12H24z"/>
+</g>
+<path fill="#174c49" d="M45 194h72v4H45zM37 205h88v4H37zM29 216h104v4H29z"/>
 <!-- robe -->
-<path fill="#438b70" stroke="#102c2b" stroke-width="4" d="M82 180h54l18 100H65z"/>
-<path fill="#6ba68a" d="M92 190h15l-15 76H78zM122 190h12l19 76h-12z"/>
-<!-- head and hair -->
-<path fill="#4d9779" stroke="#102c2b" stroke-width="4" d="M91 110h37l9 48-12 24H92l-13-25z"/>
-<path fill="#183c35" d="M87 116l-9-24 13-22 8 13 9-27 11 26 12-17 8 31-9 22z"/>
-<path fill="#8dbb8b" d="M100 121h19v5h-19zM103 139h12v4h-12z"/>
+<path fill="#4d9b83" stroke="#102f39" stroke-width="3" d="M62 112h34l13 73H47z"/>
+<path fill="#75b69a" d="M66 119h10v49H61zM88 119h7l13 54h-8z"/>
+<path fill="#286d65" d="M54 174h53v9H54z"/>
+<!-- face -->
+<path fill="#d5a77c" stroke="#102f39" stroke-width="3" d="M66 78h28v29H66z"/>
+<path fill="#f0c49a" d="M71 83h17v18H71z"/>
+<!-- hair -->
+<path fill="#244e49" d="M61 79V63h8V53h7V44h8v9h8v10h7v16h-9V68H70v11z"/>
 <!-- crown -->
-<g fill="#e2b83d" stroke="#392c23" stroke-width="3"><path d="M108 68l-20-26 7 34-26-12 22 31h58l22-31-26 12 7-34-20 26-12-36z"/><path d="M101 68h34v12h-34z"/></g>
-<!-- torch and arm -->
-<path fill="#438b70" stroke="#102c2b" stroke-width="4" d="M128 176l26-57 13 5-23 68zM154 119l-6-20 12-18 12 8-7 29z"/>
-<path fill="#e6c45b" stroke="#392c23" stroke-width="3" d="M157 79l-6-18 8-16 7 17 10-10-4 24z"/>
+<g fill="#f3c94d" stroke="#332d35" stroke-width="3">
+ <path d="M57 62 47 38l17 12 7-25 11 22 12-24 4 27 17-11-9 25z"/>
+ <path d="M66 57h35v10H66z"/>
+</g>
+<path fill="#fff0a0" d="M77 34h5v10h-5zM99 35h4v9h-4z"/>
+<!-- raised arm and torch -->
+<path fill="#4d9b83" stroke="#102f39" stroke-width="3" d="m91 119 23-39 9 5-18 46z"/>
+<path fill="#4d9b83" stroke="#102f39" stroke-width="3" d="m112 85 1-17 8-8 9 7-4 18z"/>
+<path fill="#f5c94b" stroke="#332d35" stroke-width="3" d="m116 59 2-17 6 12 7-17 2 21 9-7-7 17z"/>
 <!-- tablet -->
-<path fill="#36765f" stroke="#102c2b" stroke-width="4" d="M58 194h29v68H58z"/><path fill="#8bb995" d="M65 204h14v4H65zM65 215h14v4H65z"/>
-<!-- base details -->
-<g fill="#1c493e"><path d="M60 306h106v5H60zM48 323h130v5H48zM36 340h155v5H36z"/></g>
+<path fill="#34796d" stroke="#102f39" stroke-width="3" d="M39 126h22v48H39z"/>
+<path fill="#9bc6a0" d="M44 133h12v4H44zM44 142h12v4H44z"/>
+<!-- robe highlights -->
+<path fill="#b3d5a0" d="M66 123h12v4H66zM58 166h9v4h-9z"/>
 </svg>
