@@ -74,7 +74,7 @@
   function start(){
     clearInterval(timer);clearTimeout(resolveTimer);grid=emptyGrid();active=null;score=0;jewelry=0;level=1;running=true;
     statusEl.textContent="POWODZENIA!";startBtn.textContent="RESTART";spawn();
-    if(running)timer=setInterval(tick,560);
+    if(running)timer=setInterval(tick,900);
   }
   function endGame(){
     running=false;clearInterval(timer);clearTimeout(resolveTimer);statusEl.textContent="KONIEC GRY";
